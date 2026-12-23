@@ -1,0 +1,17 @@
+{
+  "name": "sciplot-studio",
+  "productName": "SciPlot Studio",
+  "version": "0.1.0",
+  "author": {"name": "刘恒祯", "email": "lewis5499@outlook.com"},
+  "copyright": "© 2026 刘恒祯",
+  "private": true,
+  "description": "Offline scientific chart workbench for read-only tabular data",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/io.test.cjs"
+  },
+  "devDependencies": {
+    "electron": "43.3.0"
+  }
+}

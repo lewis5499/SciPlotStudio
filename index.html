@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>SciPlot Studio · 科研绘图</title>
+  <link rel="icon" href="./assets/sciplot.ico">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./legend-editor.js" defer></script>
+  <script src="./table-editor.js" defer></script>
+  <script src="./ui.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8.5" ry="3"/><path d="M3.5 5v7c0 1.7 3.8 3 8.5 3s8.5-1.3 8.5-3V5m-17 7v6c0 1.7 3.8 3 8.5 3s8.5-1.3 8.5-3v-6"/></symbol>
+      <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 18V6a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v2M3 19l3-8h16l-3 8z"/></symbol>
+      <symbol id="i-save" viewBox="0 0 24 24"><path d="M4 3.5h12.5L20 7v13H4zM8 3.5V9h8V3.5M8 20v-7h8v7"/></symbol>
+      <symbol id="i-figure" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m6 16 4-5 3 2 4-7"/></symbol>
+      <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M5 13v6.5h14V13"/></symbol>
+      <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 14v6h16v-6"/></symbol>
+      <symbol id="i-paste" viewBox="0 0 24 24"><path d="M8 6H5v15h14V6h-3M9 12h6m-6 4h6"/><rect x="8" y="3" width="8" height="4" rx="1"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h3m5 0h8"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.2"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 5v5h5m4-3v5l3 2"/></symbol>
+      <symbol id="i-clear" viewBox="0 0 24 24"><path d="M4 7h16m-12 0V4h8v3m-10 0 1 13h10l1-13M10 10v7m4-7v7"/></symbol>
+    </defs>
+  </svg>
+  <header class="topbar">
+    <div class="brand">
+      <img src="./assets/sciplot.png" width="34" height="34" alt="">
+      <div><b>SciPlot Studio</b><small>科研绘图工作台</small></div>
+    </div>
+    <section class="dataset-card" aria-label="当前数据源">
+      <span class="dataset-symbol"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-database"/></svg></span>
+      <div class="dataset-identity"><span class="eyebrow">当前数据源</span><strong id="sourceName">尚未载入</strong></div>
+      <span id="sourceSize">—</span>
+    </section>
+    <nav aria-label="文件">
+      <button id="openProject"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-open"/></svg>打开工程</button>
+      <button id="saveProject"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-save"/></svg>保存工程</button>
+      <button id="openFig" title="将 MATLAB FIG 导入工作台，或在 MATLAB 中查看"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-figure"/></svg>打开 FIG</button>
+    </nav>
+    <div class="top-end">
+      <button id="about" class="quiet" aria-haspopup="dialog" title="关于 SciPlot Studio"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span>关于</span></button>
+      <button id="settings" class="quiet" aria-haspopup="dialog" title="设置"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-settings"/></svg><span>设置</span></button>
+      <button id="export" class="primary"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-export"/></svg>导出图形…</button>
+    </div>
+  </header>
+  <main>
+    <aside class="data-side">
+      <div class="side-title"><h1>数据</h1><span class="quiet-tag" title="可以编辑工作副本，不会写回导入文件">原文件只读</span></div>
+      <div class="data-actions"><button id="import" class="primary"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-import"/></svg>导入文件…</button><button id="paste"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-paste"/></svg>粘贴表格…</button></div>
+      <div class="small-head"><h2>字段</h2><button id="table" class="link-button" title="浏览和编辑所有行、列" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg>预览数据</button></div>
+      <ul id="fieldList" class="fields"></ul>
+      <div class="workspace-actions"><button id="restoreBackups"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-history"/></svg>恢复备份…</button><button id="clearWorkspace" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clear"/></svg>清空工作区…</button></div>
+    </aside>
+    <section class="canvas-section">
+      <div class="canvas-bar"><div><div class="eyebrow">画布</div><h2 id="canvasTitle">图形预览</h2></div><label class="zoom-label">显示 <select id="zoom"><option value="fit">适应窗口</option><option value="real">原始像素</option></select></label></div>
+      <div class="stage" id="stage"><div id="previewEmpty">导入数据后，在右侧选择字段。</div><img alt="当前图形预览" id="preview" hidden></div>
+      <div class="canvas-footer"><span id="figSize">—</span><span id="cameraHelp" hidden></span><span id="previewStatus" role="status"></span></div>
+    </section>
+    <aside class="inspector">
+      <div class="side-title"><h2>图形属性</h2></div>
+      <div class="tabs" role="tablist" aria-label="图形属性"><button id="mappingTab" type="button" role="tab" aria-selected="true" aria-controls="mappingPanel">图型与映射</button><button id="styleTab" type="button" role="tab" aria-selected="false" aria-controls="stylePanel">样式与版面</button></div>
+      <div class="inspector-scroll">
+        <div id="mappingPanel" role="tabpanel" aria-labelledby="mappingTab">
+          <label class="stack">图型<select id="kind"></select></label><p class="hint" id="kindHelp"></p>
+          <div class="form-section"><h3>数据列映射</h3><div id="mappingFields"></div></div>
+        </div>
+        <div id="stylePanel" role="tabpanel" aria-labelledby="styleTab" hidden></div>
+      </div>
+    </aside>
+  </main>
+  <footer class="statusbar"><span id="status" role="status">正在准备工作台…</span><span>本地工作区</span></footer>
+  <dialog id="dialog" aria-labelledby="dialogTitle"><div class="dialog-top"><h2 id="dialogTitle">选项</h2><button id="closeDialog" aria-label="关闭">×</button></div><div id="dialogBody"></div></dialog>
+</body>
+</html>

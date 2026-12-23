@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="SciPlot Studio">
+  <title>SciPlot Studio</title>
+  <desc>A measured peak with a single highlighted observation.</desc>
+  <rect x="2" y="2" width="92" height="92" rx="21" fill="#195B53"/>
+  <path d="M19 24v49h59" fill="none" stroke="#91C4AD" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M23 62c9 0 12-8 15-20 2-9 5-18 11-18 7 0 7 17 12 27 4 8 10 11 18 11" fill="none" stroke="#FFFCF5" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="61" cy="51" r="6.4" fill="#F39C7C" stroke="#195B53" stroke-width="1.8"/>
+</svg>
